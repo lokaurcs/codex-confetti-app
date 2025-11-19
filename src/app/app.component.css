@@ -1,0 +1,203 @@
+.language-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1.5rem 1.5rem 1rem;
+  margin-top: 1rem;
+  color: var(--muted);
+}
+
+.language-bar p {
+  margin: 0;
+  font-size: 0.9rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.language-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.language {
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+  padding: 0.4rem 1.25rem;
+  cursor: pointer;
+  font: inherit;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  transition: border 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.language[aria-checked='true'] {
+  background: rgba(255, 139, 179, 0.25);
+  border-color: rgba(255, 139, 179, 0.6);
+  color: #fff;
+}
+
+.language:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--accent-2);
+  outline-offset: 3px;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+}
+
+.card {
+  position: relative;
+  background: var(--bg-card);
+  border-radius: 32px;
+  padding: clamp(2.5rem, 3vw, 3.25rem);
+  max-width: 520px;
+  text-align: center;
+  box-shadow: 0 20px 90px rgba(1, 4, 25, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 40px;
+  background: linear-gradient(120deg, rgba(255, 139, 179, 0.08), rgba(140, 255, 236, 0.08));
+  filter: blur(20px);
+  z-index: -1;
+}
+
+.card.pulse {
+  animation: pulse 420ms ease;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  font-size: 0.65rem;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  padding: 0.4rem 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+h1 {
+  font-size: clamp(2.3rem, 6vw, 3.4rem);
+  margin: 0 0 1rem;
+  background: linear-gradient(120deg, #ffffff, var(--accent-2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.lead {
+  margin: 0 auto 1.5rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.message {
+  min-height: 3rem;
+  margin-bottom: 1.75rem;
+  font-size: clamp(1.1rem, 3vw, 1.4rem);
+  font-weight: 600;
+  color: var(--text);
+  text-shadow: 0 5px 25px rgba(0, 0, 0, 0.45);
+}
+
+.message.pop {
+  animation: pop 500ms ease;
+}
+
+.button-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  align-items: center;
+}
+
+button {
+  font: inherit;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 1rem 2.75rem;
+  border-radius: 999px;
+  border: 0;
+  background: linear-gradient(120deg, var(--accent), #ffd580);
+  color: #180d33;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 16px 40px rgba(255, 119, 157, 0.35);
+}
+
+button:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 20px 50px rgba(255, 119, 157, 0.45);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+.hint {
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.65);
+  display: block;
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.04);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 20px 90px rgba(1, 4, 25, 0.7);
+  }
+  50% {
+    transform: scale(1.02);
+    box-shadow: 0 30px 110px rgba(255, 255, 255, 0.15);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 20px 90px rgba(1, 4, 25, 0.7);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+  .message.pop {
+    animation: none !important;
+  }
+}

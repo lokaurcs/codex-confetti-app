@@ -1,0 +1,50 @@
+<div class="background" aria-hidden="true"></div>
+<a class="skip-link" href="#celebrate">Skip to celebration button</a>
+<nav class="language-bar" aria-label="Language selector">
+  <p id="language-label">Choose your language:</p>
+  <div
+    class="language-options"
+    role="radiogroup"
+    aria-labelledby="language-label"
+    (keydown)="handleLanguageKeydown($event)"
+  >
+    <button
+      #langBtn
+      *ngFor="let lang of languages"
+      type="button"
+      class="language"
+      role="radio"
+      [attr.data-lang]="lang.code"
+      [attr.aria-checked]="lang.code === currentLang"
+      [attr.tabindex]="lang.code === currentLang ? 0 : -1"
+      (click)="selectLanguage(lang.code)"
+    >
+      {{ lang.label }}
+    </button>
+  </div>
+</nav>
+<main class="app-shell">
+  <section class="card" [class.pulse]="cardPulse" #card>
+    <span class="badge">{{ copy.badge }}</span>
+    <h1>{{ copy.heading }}</h1>
+    <p class="lead">{{ copy.lead }}</p>
+    <p class="message" [class.pop]="messagePop" aria-live="polite" aria-atomic="true">
+      {{ message }}
+    </p>
+    <div class="button-row">
+      <button
+        id="celebrate"
+        type="button"
+        aria-describedby="hint"
+        (click)="celebrate($event)"
+        (keydown.enter)="celebrate($event)"
+        (keydown.space)="celebrate($event)"
+      >
+        <span aria-hidden="true">🎉</span>
+        <span>{{ copy.button }}</span>
+      </button>
+      <span id="hint" class="hint">{{ copy.hint }}</span>
+    </div>
+  </section>
+</main>
+<canvas #confettiCanvas id="confetti" aria-hidden="true"></canvas>
